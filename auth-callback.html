@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>認証コード - Sengo Analytics</title>
+</head>
+<body>
+<h1>Sengo Analytics 認証</h1>
+<p>認証コードを受け取りました。セットアップ側で自動的に引き継がれます。このページは閉じてかまいません。</p>
+<p>認証コード:</p>
+<p id="code" style="font-family: monospace; font-size: 20px; word-break: break-all;">(読み取り中)</p>
+<script>
+var params = new URLSearchParams(window.location.search);
+var code = params.get('code');
+var err = params.get('error');
+document.getElementById('code').textContent = code ? code : ('エラー: ' + (err || 'コードがありません'));
+</script>
+</body>
+</html>
